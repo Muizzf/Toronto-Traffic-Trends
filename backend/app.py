@@ -5,7 +5,7 @@ from services.analysis import *
 app = Flask(__name__)
 CORS(app)  # allow frontend to connect
 
-app.config["JSON_SORT_KEYS"] = False
+app.json.sort_keys = False
 
 #overview kpi's
 @app.route("/api/total-accidents")

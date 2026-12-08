@@ -1,19 +1,33 @@
-import pandas as pd
-from flask import jsonify
+from pathlib import Path
 
-df = pd.read_csv("data/Traffic_Collisions_Toronto_data.csv")
+import pandas as pd
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+DATA_PATH = DATA_DIR / "Traffic_Collisions_Toronto_data.csv"
+
+df = pd.read_csv(DATA_PATH, low_memory=False)
 
 #clean
 df = df.replace("NSA", pd.NA)
+
+# turn live data stored as text --> numbers 
+df["Hour"] = pd.to_numeric(df["Hour"], errors="coerce")
+df["Year"] = pd.to_numeric(df["Year"], errors="coerce")
+df["Fatalities"] = pd.to_numeric(df["Fatalities"], errors="coerce")
+df["Longitude"] = pd.to_numeric(df["Longitude"], errors="coerce").fillna(0)
+df["Latitude"] = pd.to_numeric(df["Latitude"], errors="coerce").fillna(0)
+
 df = df.dropna(subset=["Hour", "Year"])
 
 bool_cols = ["Injury_Collisions", "FTR_Collisions", "PD_Collisions"]
 for col in bool_cols:
-    df[col] = df[col].map({"YES": 1, "NO": 0})
+    df[col] = df[col].map({"YES": 1, "NO": 0}).fillna(0).astype(int)
 
 df["OccurrenceDate"] = pd.to_datetime(df["OccurrenceDate"], errors="coerce")
 
-df = df[(df["Longitude"] != 0) & (df["Latitude"] != 0)]
+# remove rows with no date (not useful for analysis)
+df = df.dropna(subset=["OccurrenceDate"])
 
 df["Hour"] = df["Hour"].astype(int)
 df["Year"] = df["Year"].astype(int)
@@ -28,6 +42,9 @@ df["severity_score"] = (
 
 # new date column
 df["Date"] = df["OccurrenceDate"].dt.date
+
+# dataframe without location data for the locaiton analysis
+df_loc = df[(df["Longitude"] != 0) & (df["Latitude"] != 0)]
 
 #df.to_csv("data/cleaned.csv", index=False)
 
@@ -149,7 +166,7 @@ def accidents_by_month():
 
 
 
-#severity kpis 
+#severity kpis
 
 def total_injury_collisions():
     return int(df["Injury_Collisions"].sum())
