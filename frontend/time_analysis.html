@@ -25,48 +25,34 @@
       <header>
         <h1>Time Analysis (2014-2021)</h1>
       </header>
-      <!-- tot injuries, %increase decrease overtime-->
 
-        <!-- map preview of collosion locaitons, button like veiw full map
+      <div class="cards">
+        <div class="card">
+          <div class="card-label">Peak Hour</div>
+          <div class="card-value" id="peakHourCard">Loading...</div>
+          <div class="card-sub" id="peakHourSub">Hour with the highest number of accidents</div>
+        </div>
 
-        add bullet points like 
-        “Collisions peak during evening rush hours”
-        “Most severe accidents occur at night”
-        “A small number of intersections account for a large share of incidents” -->
-        
-        <div class="cards">
-          <div class="card">
-            <div class="card-label">Peak Hour</div>
-            <div class="card-value" id="peakHourCard">Loading...</div>
-            <div class="card-sub">Most accidents occur at 5pm</div>
-          </div>
+        <div class="card">
+          <div class="card-label">Most Dangerous Day</div>
+          <div class="card-value" id="mostDangerousDayCard">Loading...</div>
+          <div class="card-sub">Day with the highest number of accidents</div>
+        </div>
 
-          <div class="card">
-            <div class="card-label">Most Dangerous Day</div>
-            <div class="card-value" id="mostDangerousDayCard">Loading...</div>
-            <div class="card-sub">
-              Day with the highest number of accidents
-            </div>
-          </div>
+        <div class="card">
+          <div class="card-label">Most Dangerous Month</div>
+          <div class="card-value" id="mostDangerousMonthCard">Loading...</div>
+          <div class="card-sub">Month with the highest average number of accidents</div>
+        </div>
 
-          <div class="card">
-            <div class="card-label">Most Dangerous Month</div>
-            <div class="card-value" id="mostDangerousMonthCard">Loading...</div>
-            <div class="card-sub">
-              Month with the highest number of accidents
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-label">Rush Hour Share</div>
-            <div class="card-value" id="rushHourShareCard">Loading...</div>
-            <div class="card-sub">Percentage of accidents during rush hours</div>
-          </div>
+        <div class="card">
+          <div class="card-label">Rush Hour Share</div>
+          <div class="card-value" id="rushHourShareCard">Loading...</div>
+          <div class="card-sub">Percentage of accidents during rush hours</div>
         </div>
       </div>
 
       <div class="chart-grid">
-
         <div class="chart-card">
           <h3>Accidents by Hour</h3>
           <canvas id="hourChart"></canvas>
@@ -76,18 +62,41 @@
           <h3>Accidents by Day of Week</h3>
           <canvas id="dayChart"></canvas>
         </div>
-        
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Weekday vs Weekend, Hour by Hour</h3>
+          <canvas id="dayTypeChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h3>Rush Hour vs the Rest of the Day</h3>
+          <canvas id="rushChart"></canvas>
+        </div>
       </div>
 
       <div class="chart-grid-full">
-
         <div class="chart-card">
           <h3>Accidents by Month</h3>
           <canvas id="monthChart"></canvas>
         </div>
-        
+
+        <div class="chart-card">
+          <h3>Accidents Over Time</h3>
+          <canvas id="timelineChart"></canvas>
+        </div>
       </div>
 
+      <div class="chart-card note-card">
+        <h3>What the Timing Shows</h3>
+        <ul class="notes">
+          <li id="notePeak">Loading...</li>
+          <li id="noteRush">Loading...</li>
+          <li id="noteWeek">Loading...</li>
+          <li id="noteMonth">Loading...</li>
+        </ul>
+      </div>
     </main>
   </body>
 </html>

@@ -52,6 +52,10 @@ def dangerous_month():
 def rush_hour_share():
     return jsonify(compute_rush_hour_share())
 
+@app.route("/api/time-summary")
+def time_summary_route():
+    return jsonify(time_summary())
+
 # time analysis Charts
 
 @app.route("/api/hourly")
@@ -66,7 +70,17 @@ def day():
 def month():
     return jsonify(accidents_by_month())
 
+@app.route("/api/accidents-monthly")
+def accidents_monthly():
+    return jsonify(accidents_by_month_year())
 
+@app.route("/api/hourly-by-day-type")
+def hourly_by_day_type_route():
+    return jsonify(hourly_by_day_type())
+
+@app.route("/api/rush-vs-non-rush")
+def rush_vs_non_rush_route():
+    return jsonify(rush_vs_non_rush())
 
 
 #sverity kpis 
@@ -74,15 +88,6 @@ def month():
 @app.route("/api/total-injury-collisions")
 def total_injury_collisions_route():
     return jsonify(total_injury_collisions())
-
-#charts
-
-# @app.route("/api/accidents-monthly")
-# def accidents_monthly():
-#     return jsonify(accidents_by_month_year())
-
-
-
 
 if __name__ == "__main__":
     app.run(debug=True)

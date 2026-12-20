@@ -157,3 +157,36 @@ canvas {
   color: #666;
   margin-top: 6px;
 }
+
+h2, h3 {
+  color: #c9c9c9;
+}
+
+.notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes li {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #b5b5b5;
+  padding: 14px 0 14px 18px;
+  border-left: 3px solid #e08207;
+  margin-bottom: 14px;
+}
+
+.notes b {
+  color: white;
+  font-weight: 800;
+}
+
+/* no lift on hover */
+.note-card:hover {
+  transform: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+

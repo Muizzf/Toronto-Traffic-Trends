@@ -1,6 +1,11 @@
 const BASE_URL = "http://127.0.0.1:5000/api";
 
 const ORANGE = "#e08207";
+const BLUE = "#4dabf7";
+const RED = "#ff6b6b";
+const YELLOW = "#ffd53b";
+const GREEN = "#69db7c";
+const GREY = "#868e96";
 
 // if flask sent { "0": 15, "1": 8, "2": 3 }
 // then Object.keys → ["0","1","2"]
@@ -44,6 +49,7 @@ function createChart(canvasId, label, dataObj, type = "bar", extra = {}) {
             borderWidth: 2,
             borderRadius: 6,
 
+            // lines smoother
             tension: 0.4,
 
             //better visuals for line charts
@@ -67,7 +73,7 @@ function createChart(canvasId, label, dataObj, type = "bar", extra = {}) {
         beginAtZero: extra.zero !== undefined ? extra.zero : type === "bar",
         title: axisTitle(extra.yTitle),
         grid: {
-            color: "#e0820718"
+            color: "#e0820718" 
         },
         ticks: {
             color: "#aaa",
@@ -160,6 +166,27 @@ function createChart(canvasId, label, dataObj, type = "bar", extra = {}) {
 // 500000-> 500,000
 function formatNumber(value) {
     return Number(value).toLocaleString("en-CA", { maximumFractionDigits: 2 });
+}
+
+// 17 -> 5 PM
+function formatHour(hour) {
+    const h = Number(hour);
+    return `${h % 12 === 0 ? 12 : h % 12} ${h < 12 ? "AM" : "PM"}`;
+}
+
+// 15 -> 3 PM to 6 PM
+function formatHourRange(start, hours = 3) {
+    return `${formatHour(start)} to ${formatHour((start + hours) % 24)}`;
+}
+
+function setText(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.innerText = text;
+}
+
+function setHTML(id, html) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
 }
 
 // helper function to fetch data from the API
